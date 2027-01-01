@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sweet treat for you</title>
+<title>NomNom For You</title>
 <meta name="claude:search" content="A cute ice cream mini game with a hidden note. Three scoops fall into a pretty glass, tap them to eat with a spoon, then a card decorated with ice cream cones and sprinkles opens. Pastel gingham look, for a partner or a friend.">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -47,14 +47,18 @@ button:focus,button:focus-visible,button:active{outline:none}
 .cone.l{left:-3cqw;rotate:-14deg}.cone.r{right:-3cqw;rotate:14deg}
 .sp{position:absolute;width:2.6cqw;height:.9cqw;border-radius:9cqw;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+.cover{grid-template-rows:100%;grid-template-columns:100%;justify-items:center}
+.wrap{min-height:0}
+.card{overscroll-behavior:contain}
+.card p.body{white-space:pre-line;text-align:left}
 </style>
 </head>
 <body>
 <main id="stage"></main>
 <script>
 // EDIT HERE: the letter
-const NOTE={title:"",to:"My lovely @Gaanggers,",from:"With love, Maha",
- text:"You’re my favorite part of every single day. You’re warm, funny, and somehow you make even the most ordinary moments feel special. If I could, I’d keep you in my pocket and take you everywhere I go. Until then, this ice cream is all I can send, so please enjoy it with a big smile. I love you so much, more than any scoop could say. <380"};
+const NOTE={title:"",to:"My lovely Mythrae,",from:'With love, <a href="https://t.me/edamameg" target="_blank" rel="noopener" style="color:inherit">Dean</a>',
+ text:"HAPPYYY NEW YEAR, DEDDEEEKKK!!! &lt;3\n\nyeyyeyeyeyyeyy it's 2027 already!! can you believe it? another year with youuu. I'm so happy that I get to start this year with you, and I really hope we get to spend lots and lots of time together this year. thinking about all the things we've done together makes me happyyy. we've had sooo many random conversations, silly moments, happy days, and of course, some not so good moments too hehehep;))) but well, here we are, and I still have so many things I want to experience with you.\n\none thing I really love about us is all the little things we do together. I love our calls, spending time talking to you, listening to your stories, and keeping you company until you fall asleep. I love hearing your voice, even when we're not talking about anything important. I love watching movies and shows with you, sharing our reactions, and having something to talk about afterwards. and honestly, I really enjoy hearing your little breaths when you're asleep. sometimes I just find myself smiling while listening to you. although I always feel sad whenever I hear you cry, I hope you know that you can always talk to me about what's bothering you. you don't have to keep everything to yourself.\n\nfor this year, I have a lot of wishes for you. I hope you stay healthy, feel happier, get to do the things you want, and achieve the goals you've been working towards. I hope you have more good days, more reasons to smile, and more things to look forward to. I also hope you become more confident in yourself and never forget how much you deserve good things.\n\nI really want us to do better this year. I hope we can communicate more openly and honestly, become more mature when dealing with problems, and learn to understand each other without making things harder than they need to be. I want us to be comfortable telling each other what we feel, including when something bothers us or when we need a little more affection. I hope we can listen better, be more patient, and take responsibility for our own mistakes. I know it takes effort from both of us, and I want to put that effort in too.\n\nI'm sorry for the times I've hurt you, for the things I've said or done that made you feel bad, and for the moments when I could've treated you better. I don't want to keep making the same mistakes. I want to learn from them and show you that I genuinely want to be better, and be someone you can always feel comfortable with.\n\nI hope we get to spend more time doing the things we enjoy together this year. more calls, more sleepcalls, more movies and shows, more random conversations, and more moments where we can just laugh together. I hope we also get to try new things, make new memories, and enjoy each other's company even in the simplest ways.\n\nthank you for being my girlfriend, for all the time you've given me, and for all the little things that make me happy. I hope you know that I appreciate having you in my life, and I'm always rooting for you in everything you do.\n\nlet's make this year better, dedek cayanggg. let's keep learning about each other, growing together, and taking care of what we have. I love you so much, and I hope we get to share lots of happy moments this year.\n\nHAPPY NEW YEAR ONCE AGAINNN, MY DEDDEEEKKK!! I LOVE YOUUU ;* &lt;3"};
 const stage=document.getElementById('stage');
 // bottom to top
 const SCOOPS=[{c:['#9a6248','#5e3426'],y:58.5,x:50,r:-3},{c:['#fff6d8','#f0d8a0'],y:46.7,x:51.5,r:4},{c:['#ffc4d4','#f08aa8'],y:34.9,x:49,r:-2,cherry:1}];
