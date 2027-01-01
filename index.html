@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sweet treat for you</title>
+<meta name="claude:search" content="A cute ice cream mini game with a hidden note. Three scoops fall into a pretty glass, tap them to eat with a spoon, then a card decorated with ice cream cones and sprinkles opens. Pastel gingham look, for a partner or a friend.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cloth:#f1fbf7;--check:#f08aa82e;--ink:#5b3a46;--card:#fffafc;--berry:#e0708f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--cloth:#1f2a2a;--check:#f08aa826;--ink:#ffe6ee;--card:#3a2f36}}
+:root[data-theme="dark"]{color-scheme:dark;--cloth:#1f2a2a;--check:#f08aa826;--ink:#ffe6ee;--card:#3a2f36}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:repeating-linear-gradient(0deg,var(--check) 0 28px,#0000 28px 56px),repeating-linear-gradient(90deg,var(--check) 0 28px,#0000 28px 56px),var(--cloth);color:var(--ink);font-family:Fredoka,system-ui,sans-serif;display:grid;place-items:center;overflow:hidden}
+#stage{position:relative;width:min(100vw,420px,54vh);aspect-ratio:9/16;container-type:inline-size;user-select:none;-webkit-user-select:none;overflow:hidden}
+*,*::before,*::after{-webkit-tap-highlight-color:rgba(0,0,0,0)!important;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+::selection{background:transparent}
+svg,svg *{outline:none!important;-webkit-tap-highlight-color:rgba(0,0,0,0)}
+.sc,.sc:focus,.sc:active,.btn,.btn:focus,.btn:active{outline:0!important;box-shadow:none;-webkit-tap-highlight-color:rgba(0,0,0,0)}
+button{font:inherit;color:inherit;cursor:pointer;outline:none;-webkit-appearance:none;appearance:none}
+button:focus,button:focus-visible,button:active{outline:none}
+#hint{position:absolute;top:2.5%;left:50%;translate:-50%;width:max-content;max-width:94%;margin:0;padding:3cqw 6cqw;text-align:center;font-size:4.8cqw;font-weight:500;background:var(--card);border-radius:99px;box-shadow:0 2cqw 5cqw #5b3a4626;z-index:20}
+#glass{position:absolute;left:20%;width:60%;top:49%;z-index:6;pointer-events:none}
+#glass svg{display:block;width:100%;overflow:visible}
+.sc{position:absolute;width:38cqw;padding:0;border:0;background:none;translate:-50% -50%;animation:dropin .9s cubic-bezier(.45,0,.7,1) var(--d) backwards;transition:scale .25s,opacity .25s}
+.sc svg{display:block;width:100%;filter:drop-shadow(0 1.5cqw 1.5cqw #5b3a4640);pointer-events:none}
+.sc.gone{scale:.2;opacity:0}
+@keyframes dropin{0%{transform:translateY(-120cqw) rotate(-25deg)}58%{transform:none}72%{transform:translateY(-5cqw) scale(.95,1.06)}86%{transform:scale(1.08,.9)}100%{transform:none}}
+#spoon{position:absolute;left:76%;top:55%;width:13cqw;height:52cqw;rotate:8deg;transform-origin:50% 14%;z-index:7;pointer-events:none;filter:drop-shadow(1cqw 2cqw 1.5cqw #5b3a4640);animation:fade .6s 3s backwards}
+#spoon svg{width:100%;height:100%;display:block}
+@keyframes fade{from{opacity:0;translate:6cqw 0}}
+.dr{position:absolute;width:2.8cqw;height:2.8cqw;border-radius:50%;pointer-events:none;z-index:8;animation:fall .8s ease-in forwards}
+@keyframes fall{to{translate:var(--x) 20cqw;opacity:0}}
+.nom{position:absolute;translate:-50%;font:600 11cqw Caveat,cursive;pointer-events:none;z-index:8;animation:up .8s forwards}
+@keyframes up{to{translate:-50% -12cqw;opacity:0}}
+.cover{position:absolute;inset:0;display:grid;place-items:center;z-index:30}
+.wrap{position:relative;width:90cqw;max-height:88%;display:flex;animation:unfold .7s cubic-bezier(.3,1.3,.5,1)}
+@keyframes unfold{from{scale:1 .1;opacity:0}}
+.card{width:100%;max-height:100%;overflow:auto;padding:15cqw 9cqw 12cqw;border-radius:5cqw;text-align:center;background:var(--card);border:1.2cqw solid var(--card);outline:.5cqw dashed var(--berry);outline-offset:-4cqw;box-shadow:0 6cqw 14cqw #5b3a4655}
+.card h2{margin:0 0 3cqw;font-size:5.6cqw;font-weight:600;line-height:1.15;color:var(--ink)}
+.card p{font:600 5.2cqw/1.25 Caveat,cursive;margin:0 0 2.5cqw}
+.card p.body{text-align:justify;text-align-last:left;hyphens:auto}
+.btn{margin-top:1cqw;padding:2.5cqw 8cqw;border:0;border-radius:99px;background:var(--berry);color:#fff;font-size:4.8cqw;font-weight:500}
+.drip{position:absolute;left:0;top:-.5cqw;width:100%;pointer-events:none}
+.cone{position:absolute;width:17cqw;top:-10cqw;pointer-events:none;filter:drop-shadow(0 1.5cqw 1.5cqw #5b3a4640)}
+.cone.l{left:-3cqw;rotate:-14deg}.cone.r{right:-3cqw;rotate:14deg}
+.sp{position:absolute;width:2.6cqw;height:.9cqw;border-radius:9cqw;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<main id="stage"></main>
+<script>
+// EDIT HERE: the letter
+const NOTE={title:"",to:"My lovely @Gaanggers,",from:"With love, Maha",
+ text:"You’re my favorite part of every single day. You’re warm, funny, and somehow you make even the most ordinary moments feel special. If I could, I’d keep you in my pocket and take you everywhere I go. Until then, this ice cream is all I can send, so please enjoy it with a big smile. I love you so much, more than any scoop could say. <380"};
+const stage=document.getElementById('stage');
+// bottom to top
+const SCOOPS=[{c:['#9a6248','#5e3426'],y:58.5,x:50,r:-3},{c:['#fff6d8','#f0d8a0'],y:46.7,x:51.5,r:4},{c:['#ffc4d4','#f08aa8'],y:34.9,x:49,r:-2,cherry:1}];
+const PAL=['#f08aa8','#7fd1b9','#ffd166','#8ecae6','#b79ced','#ff9f7f'];
+
+function glassSVG(){return `<svg viewBox="0 0 200 250" aria-hidden="true">
+ <defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset=".5" stop-color="#cfeaf5" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity=".6"/></linearGradient>
+ <linearGradient id="gs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9f5fa"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#b9d6e3"/></linearGradient></defs>
+ <ellipse cx="100" cy="222" rx="70" ry="11" fill="#5b3a46" opacity=".18"/>
+ <ellipse cx="100" cy="214" rx="50" ry="10" fill="url(#gs)" stroke="#a9cddc" stroke-width="1.5"/>
+ <path d="M90 136Q95 175 88 207H112Q105 175 110 136Z" fill="url(#gs)" stroke="#a9cddc" stroke-width="1.5"/>
+ <path d="M14 40Q14 136 100 142Q186 136 186 40Z" fill="url(#gl)" stroke="#a9cddc" stroke-width="2"/>
+ <ellipse cx="100" cy="40" rx="86" ry="9" fill="none" stroke="#f08aa8" stroke-width="3"/>
+ <path d="M30 56Q32 108 66 124" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+ <path d="M168 66Q166 96 152 112" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+ <path d="M100 112c-9-7-14-11-14-16a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 5-5 9-14 16z" fill="#f08aa8" opacity=".55"/></svg>`}
+
+function scoopSVG(i,[c1,c2],cherry){return `<svg viewBox="0 -12 100 102" aria-hidden="true">
+ <defs><radialGradient id="s${i}" gradientUnits="userSpaceOnUse" cx="38" cy="22" r="70"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>
+ <circle cx="50" cy="40" r="36" fill="url(#s${i})"/>
+ <path d="M12 52Q9 66 20 68Q22 78 31 74Q36 84 45 76Q52 86 60 77Q70 84 73 73Q84 76 82 66Q92 64 88 52Z" fill="url(#s${i})"/>
+ <ellipse cx="34" cy="24" rx="10" ry="5" fill="#fff" opacity=".5" transform="rotate(-30 34 24)"/>
+ <g fill="${c2}" opacity=".5"><circle cx="58" cy="30" r="2"/><circle cx="66" cy="46" r="2.2"/><circle cx="44" cy="52" r="2"/><circle cx="28" cy="44" r="1.8"/></g>
+ ${cherry?'<path d="M52 -2Q56 -10 62 -11" fill="none" stroke="#6b8f4e" stroke-width="2.2" stroke-linecap="round"/><circle cx="50" cy="4" r="8.5" fill="#d7263d"/><circle cx="47" cy="1" r="2.4" fill="#fff" opacity=".7"/>':''}</svg>`}
+
+function spoonSVG(){return `<svg viewBox="0 0 40 160" preserveAspectRatio="none" aria-hidden="true">
+ <defs><linearGradient id="sp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fdfdfd"/><stop offset=".5" stop-color="#d9d4d8"/><stop offset="1" stop-color="#a9a3a8"/></linearGradient></defs>
+ <path d="M17 36L15.500 148Q20 158 24.500 148L23 36Z" fill="url(#sp)"/>
+ <ellipse cx="20" cy="20" rx="16" ry="20" fill="url(#sp)"/><ellipse cx="20" cy="20" rx="11" ry="15" fill="#fff" opacity=".55"/></svg>`}
+
+function coneSVG(c1,c2){return `<svg viewBox="0 0 40 80" aria-hidden="true"><path d="M7 30L33 30L20 78Z" fill="#e8b06a"/><path d="M12 36L26 52M28 36L14 52M16 56L24 66" stroke="#c98a45" stroke-width="1.2" fill="none"/>
+ <circle cx="20" cy="18" r="15" fill="${c1}"/><path d="M5 22Q4 32 10 32Q12 38 17 34Q22 40 26 34Q33 38 33 30Q38 28 35 22Z" fill="${c1}"/><ellipse cx="14" cy="11" rx="4" ry="2.4" fill="#fff" opacity=".55"/><circle cx="26" cy="14" r="1.2" fill="${c2}"/><circle cx="19" cy="24" r="1.2" fill="${c2}"/></svg>`}
+
+function dripSVG(){
+ const d=[[6,7],[18,11],[31,6],[44,9],[57,12],[70,7],[82,10]].map(([x,h])=>`<rect x="${x}" y="3" width="5" height="${h}" rx="2.5" fill="#f08aa8"/>`).join('');
+ const dots=[[10,2.500,'#fff'],[26,2.500,'#ffd166'],[40,2.500,'#7fd1b9'],[55,2.500,'#fff'],[68,2.500,'#8ecae6'],[80,2.500,'#ffd166']].map(([x,y,f])=>`<rect x="${x}" y="${y}" width="3" height="1.1" rx=".55" fill="${f}" transform="rotate(${x%40-20} ${x} ${y})"/>`).join('');
+ return `<svg class="drip" viewBox="0 0 90 20" aria-hidden="true"><rect x="0" y="0" width="90" height="6" rx="3" fill="#f08aa8"/>${d}${dots}</svg>`}
+
+const hint=t=>document.getElementById('hint').textContent=t;
+function add(html){stage.insertAdjacentHTML('beforeend',html);return stage.lastElementChild}
+let tk=0;
+function start(){
+ const my=++tk;let ready=false,busy=false;
+ stage.innerHTML='<p id="hint" aria-live="polite">Scoop, scoop, scoop…</p><div id="glass"></div>';
+ document.getElementById('glass').innerHTML=glassSVG();
+ const left=SCOOPS.map((s,i)=>{
+  const el=add(`<button class="sc" aria-label="Ice cream scoop">${scoopSVG(i,s.c,s.cherry)}</button>`);
+  el.style.cssText=`left:${s.x}%;top:${s.y}%;rotate:${s.r}deg;z-index:${i+2};--d:${.3+i*.9}s`;
+  el.onclick=tap;return el});
+ const spoon=add(`<div id="spoon">${spoonSVG()}</div>`);
+ setTimeout(()=>{if(my===tk){ready=true;hint('Tap the ice cream to take a bite')}},3300);
+ const msgs=['Yum! Keep going','One more scoop…'];
+ function tap(){
+  if(!ready||busy||my!==tk)return;
+  const el=left.pop();if(!el)return;busy=true;
+  const r=stage.getBoundingClientRect(),sb=spoon.getBoundingClientRect(),eb=el.getBoundingClientRect();
+  const bx=sb.left+sb.width/2-r.left,by=sb.top-r.top+sb.height*.2;
+  const cx=eb.left+eb.width/2-r.left,cy=eb.top+eb.height/2-r.top;
+  const dx=cx+r.width*.12-bx,dy=cy-by;
+  spoon.animate([{translate:'0 0',rotate:'8deg'},{translate:`${dx}px ${dy}px`,rotate:'-28deg',offset:.5},{translate:`${dx}px ${dy}px`,rotate:'-28deg',offset:.62},{translate:'0 0',rotate:'8deg'}],{duration:800,easing:'ease-in-out'});
+  const col=SCOOPS[left.length].c[1];
+  setTimeout(()=>{
+   el.classList.add('gone');
+   for(let i=0;i<9;i++){const c=add('<i class="dr"></i>');c.style.cssText=`left:${cx+Math.random()*30-15}px;top:${cy+Math.random()*16-8}px;background:${col};--x:${Math.random()*24-12}cqw`;setTimeout(()=>c.remove(),800)}
+   const n=add('<span class="nom">nom!</span>');n.style.cssText=`left:${cx}px;top:${cy-30}px`;setTimeout(()=>n.remove(),800);
+   setTimeout(()=>el.remove(),300);
+  },400);
+  if(left.length){hint(msgs[2-left.length-1]||msgs[0]);setTimeout(()=>{busy=false},850)}
+  else{hint('All gone! Something for you…');setTimeout(()=>{if(my===tk){spoon.remove();letter()}},1200)}
+ }
+}
+function letter(){
+ hint('A note for you');
+ const c=add(`<div class="cover"><div class="wrap"><div class="card"><p>${NOTE.to}</p><p class="body">${NOTE.text}</p><p>${NOTE.from}</p><button class="btn">Eat again</button></div>${dripSVG()}<div class="cone l">${coneSVG('#ffc4d4','#f08aa8')}</div><div class="cone r">${coneSVG('#bdebdc','#7fd1b9')}</div></div></div>`);
+ const w=c.querySelector('.wrap');
+ for(let i=0;i<18;i++){const s=document.createElement('i');s.className='sp';const side=Math.random();
+  if(side<.4){s.style.top=(10+Math.random()*84)+'%';s.style.left=(Math.random()<.5?2+Math.random()*3:94+Math.random()*3)+'%'}
+  else{s.style.top=(96+Math.random()*2)+'%';s.style.left=(5+Math.random()*88)+'%'}
+  s.style.background=PAL[i%PAL.length];s.style.rotate=Math.random()*180+'deg';w.appendChild(s)}
+ c.querySelector('.btn').onclick=start;
+}
+start();
+</script>
+</body>
+</html>
